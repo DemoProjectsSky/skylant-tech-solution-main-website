@@ -7,15 +7,25 @@ import {
   Shield, Rocket, Users, Award, Star, Briefcase, CheckCircle2,
   Cpu, Layers, GitBranch, LineChart, Target, Lightbulb, Heart, Clock,
   Search, PenTool, TestTube2, UploadCloud, Building2,
-  Megaphone, Instagram, Facebook, ExternalLink, FolderKanban,
+  Megaphone, Instagram, Facebook, FolderKanban,
 } from 'lucide-react';
 import services from '../data/services.json';
-import projects from '../data/projects.json';
 import caseStudies from '../data/caseStudies.json';
 import faqs from '../data/faqs.json';
 import FAQAccordion from '../components/FAQAccordion';
 import ReelsSection from '../components/ReelsSection';
 import DigitalMarketingShowcase from '../components/DigitalMarketingShowcase';
+
+const clientLogos = [
+  { id: 'gausevarth-ngo', title: 'Gausevarth — Gau Seva NGO', logo: '/images/client-gausevarth-ngo-transparent.png' },
+  { id: 'marudhar-welfare', title: 'Shree Marudhar Welfare Foundation', logo: '/images/client-marudhar-welfare-transparent.png' },
+  { id: 'golden-photography', title: 'Golden Photography Studio', logo: '/images/client-golden-photography-transparent.png' },
+  { id: 'precious-salon', title: 'Precious Salon', logo: '/images/client-precious-salon-transparent.png' },
+  { id: 'aishwaryam-restaurant', title: 'Aishwaryam Restaurant', logo: '/images/client-aishwaryam-restaurant-transparent.png' },
+  { id: 'zia', title: 'ZIA', logo: '/images/client-zia-transparent.png' },
+  { id: 'wakkati', title: 'Wakkati', logo: '/images/client-wakkati-transparent.png' },
+  { id: 'ruvi', title: 'Ruvi by Nishalin', logo: '/images/client-ruvi-transparent.png' },
+];
 
 /* ---------------------------------------------------------------------
    Token reference (lavender x off-white theme)
@@ -407,15 +417,15 @@ export default function Home() {
       {/* DIGITAL MARKETING SHOWCASE — premium hanging-cards content preview */}
       <DigitalMarketingShowcase />
 
-      {/* PROJECTS */}
+      {/* CLIENT LOGOS */}
       <section className="py-20 sm:py-24" aria-labelledby="home-projects-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} transition={{ duration: 0.5 }} className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <Eyebrow icon={FolderKanban} label="Selected Projects" color="#2F6EFF" />
+              <Eyebrow icon={FolderKanban} label="Our Clients" color="#2F6EFF" />
               <h2 id="home-projects-heading" className="text-3xl font-bold sm:text-4xl">
-                <span className="text-[#0F172A]">Projects built to </span>
-                <span className="text-[#2F6EFF]">make an impact</span>
+                <span className="text-[#0F172A]">Good work, </span>
+                <span className="text-[#2F6EFF]">lasting impact</span>
               </h2>
             </div>
             <Link
@@ -426,61 +436,31 @@ export default function Home() {
             </Link>
           </motion.div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                {...fadeUp}
-                transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border bg-white/85 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-xl"
-                style={{ borderColor: `${project.color}40` }}
-              >
-                <div className="relative aspect-[2/1] overflow-hidden" style={{ background: `${project.color}12` }}>
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center" style={{ color: project.color }}>
-                      <FolderKanban className="h-12 w-12 opacity-70" aria-hidden="true" />
-                    </div>
-                  )}
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title}`}
-                      className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/25 group-hover:opacity-100 focus-visible:opacity-100"
+          <div className="overflow-hidden">
+            <div className="flex w-max animate-marquee">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy === 1}
+                  className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+                >
+                  {clientLogos.map((client) => (
+                    <div
+                      key={client.id}
+                      className="flex h-40 w-48 shrink-0 items-center justify-center sm:w-56"
                     >
-                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#2C2A4A] shadow-lg">
-                        View project <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    </a>
-                  )}
+                      <img
+                        src={client.logo}
+                        alt={client.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-28 w-full object-contain"
+                      />
+                    </div>
+                  ))}
                 </div>
-
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-wider" style={{ color: project.color }}>
-                    {project.category}
-                  </p>
-                  <h3 className="mb-2 text-lg font-semibold text-[#2C2A4A]">{project.title}</h3>
-                  <p className="mb-4 flex-1 text-sm leading-relaxed text-[#5B5580]">{project.description}</p>
-                  <ul className="mb-4 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="rounded-full border border-[#E4DBFF] bg-[#F3F0FF] px-2.5 py-1 text-xs text-[#4B3F91]">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>

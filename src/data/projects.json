@@ -6,8 +6,9 @@
     "description": "Donation-focused website for a cow-welfare foundation with campaigns, gallery, volunteer sign-up and a secure donate flow.",
     "tags": ["NGO", "Donations", "Responsive", "WhatsApp Chat"],
     "image": "/images/project-gausevarth-ngo.webp",
+    "logo": "/images/client-gausevarth-ngo.png",
     "color": "#B45309",
-    "link": "https://gausevarth-ngo-website1.vercel.app/donate"
+    "link": "https://gausevarth-ngo-website1.vercel.app/"
   },
   {
     "id": 2,
@@ -16,6 +17,7 @@
     "description": "Multi-page NGO website with a campaign hero slider, quick-give amounts, impact counters, CSR & partnerships and news updates.",
     "tags": ["NGO", "CSR", "Quick Give", "Impact Stats"],
     "image": "/images/project-marudhar-welfare.webp",
+    "logo": "/images/client-marudhar-welfare.png",
     "color": "#1E40AF",
     "link": "https://marudhar-welfare-foundation.vercel.app/"
   },
@@ -26,7 +28,8 @@
     "description": "Elegant portfolio website for a photography studio with a 3D camera hero, albums, services and a book-a-shoot flow.",
     "tags": ["Portfolio", "3D Hero", "Albums", "Booking"],
     "image": "/images/project-golden-photography.webp",
+    "logo": "/images/client-golden-photography.png",
     "color": "#EC4899",
-    "link": "https://golden-photography-baqanjx4l-skylant.vercel.app/"
+    "link": "https://golden-photography-five.vercel.app/"
   }
 ]

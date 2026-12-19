@@ -57,6 +57,8 @@ type CardData = {
   drop: number; // string length in px
   tilt: number; // resting rotation in degrees
   image?: string; // real thumbnail / reel poster
+  imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
   video?: string; // real reel/video file — set this to show your actual reel
   url?: string; // link to the real post/reel on the platform — card becomes clickable
 };
@@ -67,16 +69,16 @@ const FB_URL = 'https://www.facebook.com/profile.php?id=61588489421573&rdid=NXca
 const LI_URL = 'https://in.linkedin.com/company/skylant-tech-solutions';
 
 const ropeOne: CardData[] = [
-  { id: 'ig-post', platform: 'Instagram', label: 'Instagram Post', icon: Instagram, accent: '#EC4899', drop: 44, tilt: -4, image: DEMO_IMAGE, url: IG_URL },
-  // Real Facebook post — "What is ChatGPT?" carousel
-  { id: 'fb-post', platform: 'Facebook', label: 'Facebook Post', icon: Facebook, accent: '#2563EB', drop: 72, tilt: 3, image: '/images/skylant-facebook-post.webp', url: FB_URL },
+  { id: 'ig-post', platform: 'Instagram', label: 'Instagram Post', icon: Instagram, accent: '#EC4899', drop: 44, tilt: -4, image: '/images/skylant-instagram-crm-post.jpeg', imageAlt: 'Why businesses need a CRM: customer and lead management, follow-ups, communication, sales, and business growth', imageFit: 'contain', url: IG_URL },
+  // Real Facebook hiring post
+  { id: 'fb-post', platform: 'Facebook', label: 'Facebook Post', icon: Facebook, accent: '#2563EB', drop: 72, tilt: 3, image: '/images/skylant-facebook-hiring.jpg', imageAlt: 'We are hiring for Digital Marketing Executive, Business Development Executive, and Video Editor', imageFit: 'contain', url: FB_URL },
   { id: 'g-ads', platform: 'Google Ads', label: 'Ad Creative', icon: ImageIcon, accent: '#10B981', drop: 52, tilt: -3, image: 'https://cdn.takeflyte.com/uploads/2020/10/29165128/Google-Ads-flyte-new-media.jpeg', url: 'https://ads.google.com/' },
 ];
 
 const ropeTwo: CardData[] = [
-  // Real Instagram Reel — "Corporate employee on Sunday"
-  { id: 'ig-reel', platform: 'Instagram', label: 'Instagram Reel', icon: Film, accent: '#F59E0B', drop: 60, tilt: 4, image: '/images/skylant-insta-reels.webp', url: IG_URL },
-  { id: 'li-post', platform: 'LinkedIn', label: 'LinkedIn Post', icon: Linkedin, accent: '#0EA5E9', drop: 40, tilt: -4, image: '/images/skylant-linkedin-post.webp', url: LI_URL },
+  // Real Instagram Reel — digital marketing services
+  { id: 'ig-reel', platform: 'Instagram', label: 'Instagram Reel', icon: Film, accent: '#F59E0B', drop: 60, tilt: 4, image: '/images/skylant-instagram-digital-marketing.png', imageAlt: 'What we do in digital marketing: digital marketing, SEO, Facebook ads, content writing, and website designing', imageFit: 'contain', url: IG_URL },
+  { id: 'li-post', platform: 'LinkedIn', label: 'LinkedIn Post', icon: Linkedin, accent: '#0EA5E9', drop: 40, tilt: -4, image: '/images/skylant-linkedin-hiring.png', imageAlt: 'We are hiring: Digital Marketing Executive, Business Development Executive, and Video Editor', imageFit: 'contain', url: LI_URL },
   // Real short video — "Team meeting ke time HR ka call aa gaya"
   { id: 'story', platform: 'YOUTUBE', label: 'Short Video', icon: Play, accent: '#9B8AFB', drop: 68, tilt: 3, image: '/images/skylant-insta-short.webp', url: IG_URL },
 ];
@@ -146,7 +148,12 @@ function CardMedia({ data }: { data: CardData }) {
   if (data.image) {
     return (
       <div className="relative h-48 w-full overflow-hidden bg-[#EDE9FE]">
-        <img src={data.image} alt={`${data.label} placeholder`} loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={data.image}
+          alt={data.imageAlt ?? `${data.label} preview`}
+          loading="lazy"
+          className={`h-full w-full ${data.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+        />
         {data.video !== undefined && (
           <span className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45">
             <Play className="h-3.5 w-3.5 fill-white text-white" />

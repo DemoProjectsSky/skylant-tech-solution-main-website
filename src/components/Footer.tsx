@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-16">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2.5 mb-5">
+            <div className="flex items-center gap-2.5 mb-5">
               <div className="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shadow-lg shadow-[#6D5BD0]/30">
                 <img loading="lazy" decoding="async"
                   src="/images/skylant footer logo.jpeg"
@@ -92,7 +92,7 @@ export default function Footer() {
                 <span className="font-bold text-white text-xl tracking-tight">Skylant</span>
                 <span className="text-[10px] text-[#9B8AFB] font-medium tracking-widest uppercase">Tech Solution Pvt. Ltd.</span>
               </div>
-            </Link>
+            </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
               We build scalable software, web applications, mobile apps, AI solutions, cloud infrastructure, and digital marketing that help businesses grow.
             </p>

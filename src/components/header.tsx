@@ -32,11 +32,7 @@ export default function Header() {
           <div className="flex items-center justify-between h-20">
 
             {/* ================= LOGO ================= */}
-            <Link
-              to="/"
-              className="flex items-center gap-3"
-              onClick={() => setMobileOpen(false)}
-            >
+            <div className="flex items-center gap-3">
               <img
                 src="/images/skylant-logo.jpg"
                 alt="Skylant Tech Solution Pvt. Ltd."
@@ -52,7 +48,7 @@ export default function Header() {
                   TECH SOLUTION
                 </span>
               </div>
-            </Link>
+            </div>
 
             {/* ================= DESKTOP NAV ================= */}
             <div className="hidden lg:flex items-center gap-1">

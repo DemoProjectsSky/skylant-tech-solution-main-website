@@ -101,7 +101,7 @@ export default function Navbar() {
             <div className="flex items-center justify-between h-16 lg:h-20">
 
               {/* Logo */}
-              <Link to="/" className="flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <img
                   src="/images/skylant website logo.jpeg"
                   alt="Skylant Tech Solution Pvt. Ltd. logo"
@@ -121,7 +121,7 @@ export default function Navbar() {
                     TECH SOLUTION PVT. LTD.
                   </span>
                 </div>
-              </Link>
+              </div>
 
               {/* Desktop Nav */}
               <div className="hidden lg:flex items-center gap-1">
