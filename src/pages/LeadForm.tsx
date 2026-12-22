@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 type LeadFormProps = {
@@ -14,12 +13,28 @@ type LeadFormData = {
   program: string;
 };
 
+/** Reads ?ref=CODE&ambassador=Name from an ambassador link, and remembers it for this tab. */
+function readInvite() {
+  const params = new URLSearchParams(window.location.search);
+  const invite = { ref: params.get('ref') || '', ambassador: params.get('ambassador') || '' };
+
+  try {
+    if (invite.ref) sessionStorage.setItem('skylantInvite', JSON.stringify(invite));
+    else return JSON.parse(sessionStorage.getItem('skylantInvite') || 'null') || invite;
+  } catch {
+    // Storage can be blocked; the values in the link are still used.
+  }
+
+  return invite;
+}
+
 export default function LeadForm({ onClose }: LeadFormProps) {
   const [showClose, setShowClose] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [submitError, setSubmitError] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [invite] = useState(readInvite);
 
   const [form, setForm] = useState<LeadFormData>({
     name: '',
@@ -96,6 +111,7 @@ export default function LeadForm({ onClose }: LeadFormProps) {
           year: form.year,
           program: form.program,
           website: honeypot,
+          ref: invite.ref,
         }),
       });
 
@@ -169,6 +185,18 @@ export default function LeadForm({ onClose }: LeadFormProps) {
           Fill in your details below and our team will guide you to the
           internship or training program that best matches your goals.
         </p>
+
+        {invite.ambassador && (
+          <label className="block text-sm font-semibold text-gray-700">
+            Campus Ambassador
+            <input
+              type="text"
+              value={invite.ambassador}
+              readOnly
+              className={`${inputClass} mt-1 bg-gray-50`}
+            />
+          </label>
+        )}
 
         <input
           name="name"

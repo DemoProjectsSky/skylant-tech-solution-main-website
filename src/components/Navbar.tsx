@@ -118,7 +118,7 @@ export default function Navbar() {
                   </span>
 
                   <span className="mt-1 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#0F172A]">
-                    TECH SOLUTION PVT. LTD.
+                    TECH SOLUTIONS PVT. LTD.
                   </span>
                 </div>
               </div>

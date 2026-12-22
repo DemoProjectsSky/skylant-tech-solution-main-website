@@ -44,10 +44,6 @@ import { Instagram, Facebook, Linkedin, Image as ImageIcon, Film, Play, ArrowRig
    3. Keep `image` pointing at the matching screenshot as the poster.
 --------------------------------------------------------------------- */
 
-// Demo placeholder — used only for cards without real content yet.
-const DEMO_IMAGE =
-  'https://img.freepik.com/premium-vector/digital-marketing-social-media-post-design-template-free-vector_440247-132.jpg?w=2000';
-
 type CardData = {
   id: string;
   platform: string;
@@ -126,7 +122,7 @@ function CardMedia({ data }: { data: CardData }) {
   // Real reel/video, once you've set `video` on the card data above.
   if (data.video && !videoFailed) {
     return (
-      <div className="relative h-48 w-full overflow-hidden bg-[#EDE9FE]">
+      <div className="relative h-52 w-full overflow-hidden bg-[#EDE9FE]">
         <video
           className="h-full w-full object-cover"
           src={data.video}
@@ -147,7 +143,7 @@ function CardMedia({ data }: { data: CardData }) {
   // Real image thumbnail (or poster fallback if a video failed to load).
   if (data.image) {
     return (
-      <div className="relative h-48 w-full overflow-hidden bg-[#EDE9FE]">
+      <div className="relative h-52 w-full overflow-hidden bg-[#EDE9FE]">
         <img
           src={data.image}
           alt={data.imageAlt ?? `${data.label} preview`}
@@ -166,7 +162,7 @@ function CardMedia({ data }: { data: CardData }) {
   // Icon-only placeholder for cards without media yet.
   return (
     <div
-      className="relative flex h-48 items-center justify-center"
+      className="relative flex h-52 items-center justify-center"
       style={{ background: `linear-gradient(160deg, ${data.accent}16 0%, rgba(255,255,255,0.4) 100%)` }}
     >
       <Icon className="h-11 w-11" style={{ color: data.accent, opacity: 0.85 }} />
@@ -188,7 +184,7 @@ function HangingCard({
   const cardDelay = stringDelay + 0.22;
 
   return (
-    <div className="flex flex-col items-center" style={{ width: 220 }}>
+    <div className="flex flex-col items-center" style={{ width: 240 }}>
       {/* string — grows down from the rope */}
       <motion.div
         className="w-px origin-top bg-gradient-to-b from-[#C4B5FD] to-[#C4B5FD]/25"
@@ -234,7 +230,7 @@ function HangingCard({
               ? undefined
               : { rotate: data.tilt >= 0 ? 8 : -8, transition: { duration: 0.4, ease: 'easeOut' } }
           }
-          className={`block w-[220px] overflow-hidden rounded-2xl border border-[#E4DBFF] bg-white/75 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_20px_45px_rgba(109,91,208,0.2)] ${data.url ? 'cursor-pointer' : 'cursor-default'}`}
+          className={`block w-[240px] overflow-hidden rounded-2xl border border-[#E4DBFF] bg-white/75 shadow-sm backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_20px_45px_rgba(109,91,208,0.2)] ${data.url ? 'cursor-pointer' : 'cursor-default'}`}
         >
           {/* platform badge */}
           <div className="flex items-center gap-2 border-b border-[#E4DBFF] px-4 py-2.5">
